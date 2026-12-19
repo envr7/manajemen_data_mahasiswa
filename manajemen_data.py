@@ -31,7 +31,6 @@ def input_gender():
             return nilai
         print("Gender hanya boleh L atau P.")
 
-
 def input_nomor_hp():
     while True:
         nilai = input("Nomor HP : ").strip()
@@ -45,7 +44,6 @@ def input_golongan_darah():
         if nilai in ["A", "B", "AB", "O"]:
             return nilai
         print("Golongan darah hanya boleh A, B, AB, atau O.")
-
 def input_angka_positif(label):
     while True:
         try:
