@@ -34,7 +34,6 @@ def menu_ulang_tahun(mahasiswa):
                 jumlah += 1
                 print(str(jumlah) + ".", Mahasiswa["Nama"])
                 print("  NIM:", Mahasiswa["NIM"])
-                print("  Prodi:", Mahasiswa["Prodi"])
                 print("  Tanggal Lahir:", lahir.strftime("%d-%m-%Y"))
                 print("  Ulang Tahun:", ultah.strftime("%d-%m-%Y"))
                 print("  Usia:", ultah.year - lahir.year, "tahun")
