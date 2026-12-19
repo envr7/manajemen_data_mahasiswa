@@ -1,9 +1,9 @@
 from datetime import datetime
 
-def cari_nim(data_mahasiswa, nim):
-    for mahasiswa in data_mahasiswa:
-        if mahasiswa["NIM"].lower() == nim.lower():
-            return mahasiswa
+def cari_nim(mahasiswa, nim):
+    for mhs in mahasiswa:
+        if mhs["NIM"].lower() == nim.lower():
+            return mhs
     return None               
 
 def input_teks(label):
@@ -39,13 +39,13 @@ def input_nomor_hp():
             return nilai
         print("Nomor HP harus berupa angka minimal 10 digit.")
 
-
 def input_golongan_darah():
     while True:
         nilai = input("Golongan darah : ").strip().upper()
         if nilai in ["A", "B", "AB", "O"]:
             return nilai
         print("Golongan darah hanya boleh A, B, AB, atau O.")
+
 def input_angka_positif(label):
     while True:
         try:
@@ -56,41 +56,41 @@ def input_angka_positif(label):
         except ValueError:
             print(label, "harus berupa angka.")
 
-def tambah_data(data_mahasiswa):
+def tambah_data(mahasiswa):
     print("\n=== TAMBAH DATA MAHASISWA ===")
 
     while True:                                  
         nim = input_teks("NIM")
-        if cari_nim(data_mahasiswa, nim) is None:
+        if cari_nim(mahasiswa, nim) is None:
             break
         print("NIM sudah terdaftar, gunakan NIM lain.")
 
-    mahasiswa = {}
-    mahasiswa["NIM"] = nim
-    mahasiswa["Nama"] = input_teks("Nama")
-    mahasiswa["Alamat"] = input_teks("Alamat")
-    mahasiswa["Tanggal Lahir"] = input_tanggal("Tanggal lahir")
-    mahasiswa["Gender"] = input_gender()
-    mahasiswa["Nomor HP"] = input_nomor_hp()
-    mahasiswa["Golongan Darah"] = input_golongan_darah()
-    mahasiswa["Tinggi Badan"] = input_angka_positif("Tinggi badan (cm)")
-    mahasiswa["Berat Badan"] = input_angka_positif("Berat badan (kg)")
+    mhs = {}
+    mhs["NIM"] = nim
+    mhs["Nama"] = input_teks("Nama")
+    mhs["Alamat"] = input_teks("Alamat")
+    mhs["Tanggal Lahir"] = input_tanggal("Tanggal lahir")
+    mhs["Gender"] = input_gender()
+    mhs["Nomor HP"] = input_nomor_hp()
+    mhs["Golongan Darah"] = input_golongan_darah()
+    mhs["Tinggi Badan"] = input_angka_positif("Tinggi badan (cm)")
+    mhs["Berat Badan"] = input_angka_positif("Berat badan (kg)")
 
-    data_mahasiswa.append(mahasiswa)             
+    mahasiswa.append(mhs)             
     print("Data mahasiswa berhasil ditambahkan.")
 
-def hapus_data(data_mahasiswa):
+def hapus_data(mahasiswa):
     print("\n=== HAPUS DATA MAHASISWA ===")
     nim = input("Masukkan NIM: ").strip()
-    mahasiswa = cari_nim(data_mahasiswa, nim)
+    mhs = cari_nim(mahasiswa, nim)
 
-    if mahasiswa is None:
+    if mhs is None:
         print("Data dengan NIM", nim, "tidak ditemukan.")
         return
 
     print("Data ditemukan.")
-    print("NIM  :", mahasiswa["NIM"])
-    print("Nama :", mahasiswa["Nama"])
+    print("NIM  :", mhs["NIM"])
+    print("Nama :", mhs["Nama"])
 
     while True:
         yakin = input("Yakin ingin menghapus data? (y/n): ").strip().lower()
@@ -99,37 +99,37 @@ def hapus_data(data_mahasiswa):
         print("Jawab dengan y atau n.")
 
     if yakin == "y":
-        data_mahasiswa.remove(mahasiswa)
+        mahasiswa.remove(mhs)
         print("Data mahasiswa berhasil dihapus.")
     else:
         print("Penghapusan dibatalkan.")
 
-def edit_data(data_mahasiswa):
+def edit_data(mahasiswa):
     print("\n=== EDIT DATA MAHASISWA ===")
     nim = input("Masukkan NIM: ").strip()
-    mahasiswa = cari_nim(data_mahasiswa, nim)
+    mhs = cari_nim(mahasiswa, nim)
 
-    if mahasiswa is None:
+    if mhs is None:
         print("Data dengan NIM", nim, "tidak ditemukan.")
         return
 
     print("Data ditemukan.")
-    print("Nama lama      :", mahasiswa["Nama"])
-    print("Alamat lama    :", mahasiswa["Alamat"])
-    print("Tanggal lahir  :", mahasiswa["Tanggal Lahir"])
-    print("Gender         :", mahasiswa["Gender"])
-    print("Nomor HP lama  :", mahasiswa["Nomor HP"])
-    print("Golongan darah :", mahasiswa["Golongan Darah"])
-    print("Tinggi badan   :", mahasiswa["Tinggi Badan"], "cm")
-    print("Berat badan    :", mahasiswa["Berat Badan"], "kg")
+    print("Nama lama      :", mhs["Nama"])
+    print("Alamat lama    :", mhs["Alamat"])
+    print("Tanggal lahir  :", mhs["Tanggal Lahir"])
+    print("Gender         :", mhs["Gender"])
+    print("Nomor HP lama  :", mhs["Nomor HP"])
+    print("Golongan darah :", mhs["Golongan Darah"])
+    print("Tinggi badan   :", mhs["Tinggi Badan"], "cm")
+    print("Berat badan    :", mhs["Berat Badan"], "kg")
 
     print("\nMasukkan data baru (NIM tidak bisa diubah):")
-    mahasiswa["Nama"] = input_teks("Nama")
-    mahasiswa["Alamat"] = input_teks("Alamat")
-    mahasiswa["Tanggal Lahir"] = input_tanggal("Tanggal lahir")
-    mahasiswa["Gender"] = input_gender()
-    mahasiswa["Nomor HP"] = input_nomor_hp()
-    mahasiswa["Golongan Darah"] = input_golongan_darah()
-    mahasiswa["Tinggi Badan"] = input_angka_positif("Tinggi badan (cm)")
-    mahasiswa["Berat Badan"] = input_angka_positif("Berat badan (kg)")
+    mhs["Nama"] = input_teks("Nama")
+    mhs["Alamat"] = input_teks("Alamat")
+    mhs["Tanggal Lahir"] = input_tanggal("Tanggal lahir")
+    mhs["Gender"] = input_gender()
+    mhs["Nomor HP"] = input_nomor_hp()
+    mhs["Golongan Darah"] = input_golongan_darah()
+    mhs["Tinggi Badan"] = input_angka_positif("Tinggi badan (cm)")
+    mhs["Berat Badan"] = input_angka_positif("Berat badan (kg)")
     print("Data mahasiswa berhasil diperbarui.")
