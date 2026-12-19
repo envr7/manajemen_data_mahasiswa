@@ -1,0 +1,45 @@
+from datetime import date, datetime, timedelta
+YYYY = datetime.today().year
+MM = datetime.today().month
+DD = datetime.today().day
+
+def buat_ulang_tahun(lahir, tahun):
+    hari = lahir.day
+    bulan = lahir.month
+    kabisat = tahun % 4 == 0 and (tahun % 100 != 0 or tahun % 400 == 0)
+
+    if hari == 29 and bulan == 2 and not kabisat:
+        hari = 28
+
+    return date(tahun, bulan, hari)
+
+def menu_ulang_tahun(mahasiswa):
+    hari_ini = date(YYYY, MM, DD)
+    batas = hari_ini + timedelta(days=14)
+    jumlah = 0
+
+    print("Adakah Mahasiswa yang akan berulang tahun?:")
+    print("Tanggal Hari Ini:", hari_ini.strftime("%d-%m-%Y"))
+    print("Periode Ulang Tahun:", hari_ini.strftime("%d-%m-%Y"), "sampai", batas.strftime("%d-%m-%Y"))
+
+    for sisa in range(15):
+        for Mahasiswa in mahasiswa:
+            lahir = datetime.strptime(Mahasiswa["Tanggal Lahir"], "%d-%m-%Y").date()
+
+            ultah = buat_ulang_tahun(lahir, hari_ini.year)
+            if ultah < hari_ini:
+                ultah = buat_ulang_tahun(lahir, hari_ini.year + 1)
+
+            if (ultah - hari_ini).days == sisa:
+                jumlah += 1
+                print(str(jumlah) + ".", Mahasiswa["Nama"])
+                print("  NIM:", Mahasiswa["NIM"])
+                print("  Tanggal Lahir:", lahir.strftime("%d-%m-%Y"))
+                print("  Ulang Tahun:", ultah.strftime("%d-%m-%Y"))
+                print("  Usia:", ultah.year - lahir.year, "tahun")
+                print("  Sisa Hari:", sisa, "hari lagi")
+
+    if jumlah == 0:
+        print("Tidak ada Mahasiswa yang akan berulang tahun dalam 14 hari ke depan.")
+    else:
+        print("Jumlah Mahasiswa yang akan berulang tahun dalam 14 hari ke depan:", jumlah)
