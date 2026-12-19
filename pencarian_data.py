@@ -1,13 +1,7 @@
-# =====================================
-# MODUL PENCARIAN DAN TAMPIL DATA
-# Anggota 2
-# =====================================
-
-
-def cari_by_nim(data, nim):
+def cari_by_nim(mahasiswa, nim):
     """Mencari mahasiswa berdasarkan NIM.
     Mengembalikan dictionary mahasiswa, atau None jika tidak ditemukan."""
-    for mhs in data:
+    for mhs in mahasiswa:
         if mhs["nim"].upper() == nim.strip().upper():
             return mhs
     return None
