@@ -1,10 +1,77 @@
+# ==============================================
+# APLIKASI MANAJEMEN DATA MAHASISWA
+# ==============================================
+
+# IMPORT FUNGSI DARI MODUL LAIN
+
+from manajemen_data import tambah_data, hapus_data, edit_data
+
+from pencarian_data import menu_cari_data, tampil_semua_data
+
+from gol_darah import rekomendasi_donor_darah
+
+from ulangtahun import menu_ulang_tahun
+
 # ==================================
 # DATA MAHASISWA
 # ==================================
 
 mahasiswa = [
     {
-        
+     
+        "NIM": "M001",
+        "Nama": "Andi",
+        "Alamat": "Solo",
+        "Tanggal Lahir": "20-12-2006",
+        "Gender": "L",
+        "Nomor HP": "081234560001",
+        "Golongan Darah": "A",
+        "Tinggi Badan": 170,
+        "Berat Badan": 63
+    },
+    {
+        "NIM": "M002",
+        "Nama": "Budi",
+        "Alamat": "Klaten",
+        "Tanggal Lahir": "25-12-2006",
+        "Gender": "L",
+        "Nomor HP": "081234560002",
+        "Golongan Darah": "O",
+        "Tinggi Badan": 175,
+        "Berat Badan": 68
+    },
+    {
+        "NIM": "M003",
+        "Nama": "Citra",
+        "Alamat": "Sukoharjo",
+        "Tanggal Lahir": "03-01-2007",
+        "Gender": "P",
+        "Nomor HP": "081234560003",
+        "Golongan Darah": "A",
+        "Tinggi Badan": 160,
+        "Berat Badan": 51
+    },
+    {
+        "NIM": "M004",
+        "Nama": "Dina",
+        "Alamat": "Karanganyar",
+        "Tanggal Lahir": "18-12-2006",
+        "Gender": "P",
+        "Nomor HP": "081234560004",
+        "Golongan Darah": "B",
+        "Tinggi Badan": 155,
+        "Berat Badan": 65
+    },
+    {
+        "NIM": "M005",
+        "Nama": "Eko",
+        "Alamat": "Boyolali",
+        "Tanggal Lahir": "28-12-2006",
+        "Gender": "L",
+        "Nomor HP": "081234560005",
+        "Golongan Darah": "A",
+        "Tinggi Badan": 170,
+        "Berat Badan": 90
     }
 ]
 # ==================================
@@ -30,38 +97,49 @@ def menu_utama():
 # PROGRAM UTAMA
 # ==================================
 
-while True:
+def main():
 
-    menu_utama()
+    while True:
 
-    pilihan = input("Pilihan menu: ")
+        menu_utama()
 
-    if pilihan == "1":
-        print("Menu Tambah Data")
+        pilihan = input("Pilihan menu: ").strip()
 
-    elif pilihan == "2":
-        print("Menu Hapus Data")
+        if pilihan == "1":
+            tambah_data(mahasiswa)
 
-    elif pilihan == "3":
-        print("Menu Edit Data")
+        elif pilihan == "2":
+            hapus_data(mahasiswa)
 
-    elif pilihan == "4":
-        print("Menu Cari Data")
+        elif pilihan == "3":
+            edit_data(mahasiswa)
 
-    elif pilihan == "5":
-        print("Menu Tampil Semua Data")
+        elif pilihan == "4":
+            menu_cari_data(mahasiswa)
 
-    elif pilihan == "6":
-        print("Menu Rekomendasi Donor Darah")
+        elif pilihan == "5":
+            tampil_semua_data(mahasiswa)
 
-    elif pilihan == "7":
-        print("Menu Siapa Akan Ulang Tahun?")
+        elif pilihan == "6":
+            rekomendasi_donor_darah(mahasiswa)
 
-    elif pilihan == "8":
-        print("Terima kasih telah menggunakan aplikasi!")
-        break
+        elif pilihan == "7":
+            menu_ulang_tahun(mahasiswa)
 
-    else:
-        print("Pilihan tidak valid!")
+        elif pilihan == "8":
+            print("\nTerima kasih telah menggunakan aplikasi")
+            print("manajemen data mahasiswa.")
+            print("\nProgram selesai.")
+            break
 
-    input("\nTekan Enter untuk kembali ke menu...")
+        else:
+            print("\nPilihan tidak valid! Silakan pilih menu 1-8.")
+
+        if pilihan != "8":
+            input("\nTekan Enter untuk kembali ke menu...")
+
+
+# MENJALANKAN PROGRAM
+
+if __name__ == "__main__":
+    main()
