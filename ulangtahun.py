@@ -1,8 +1,7 @@
 from datetime import date, datetime, timedelta
-
-data_mahasiswa = [
-    {"NIM": "", "Nama": "", "Prodi": "", "Tanggal Lahir": "DD-MM-YYYY"}
-    ]
+YYYY = datetime.today().year
+MM = datetime.today().month
+DD = datetime.today().day
 
 def buat_ulang_tahun(lahir, tahun):
     hari = lahir.day
@@ -14,7 +13,7 @@ def buat_ulang_tahun(lahir, tahun):
 
     return date(tahun, bulan, hari)
 
-def menu_ulang_tahun():
+def menu_ulang_tahun(mahasiswa):
     hari_ini = date(YYYY, MM, DD)
     batas = hari_ini + timedelta(days=14)
     jumlah = 0
@@ -24,7 +23,7 @@ def menu_ulang_tahun():
     print("Periode Ulang Tahun:", hari_ini.strftime("%d-%m-%Y"), "sampai", batas.strftime("%d-%m-%Y"))
 
     for sisa in range(15):
-        for Mahasiswa in data_mahasiswa:
+        for Mahasiswa in mahasiswa:
             lahir = datetime.strptime(Mahasiswa["Tanggal Lahir"], "%d-%m-%Y").date()
 
             ultah = buat_ulang_tahun(lahir, hari_ini.year)
@@ -45,5 +44,3 @@ def menu_ulang_tahun():
         print("Tidak ada Mahasiswa yang akan berulang tahun dalam 14 hari ke depan.")
     else:
         print("Jumlah Mahasiswa yang akan berulang tahun dalam 14 hari ke depan:", jumlah)
-
-menu_ulang_tahun()
