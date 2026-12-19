@@ -27,22 +27,22 @@ def rekomendasi_donor_darah(mahasiswa):
     calon = []
 
     for mhs in mahasiswa:
-        status_bb = hitung_bmi(mhs["berat_badan"], mhs["tinggi_badan"])
-        if mhs["gol_darah"].upper() == golongan_dicari and status_bb == "Ideal":
+        status_bb = hitung_bmi(mhs["Berat Badan"], mhs["Tinggi Badan"])
+        if mhs["Golongan Darah"].upper() == golongan_dicari and status_bb == "Ideal":
             calon.append((mhs, status_bb))
 
     if not calon:
         print(f"Tidak ada mahasiswa dengan golongan darah {golongan_dicari} dan BMI Ideal.")
     else:
         for i, (mhs, status_bb) in enumerate(calon, start=1):
-            print(f"{i}. Nama: {mhs['nama']}")
-            print(f" NIM: {mhs['nim']}")
-            print(f" Gender: {mhs['gender']}")
-            print(f" Golongan Darah: {mhs['gol_darah']}")       
-            print(f" Berat Badan: {mhs['berat_badan']} kg")
-            print(f" Tinggi Badan: {mhs['tinggi_badan']} cm")
+            print(f"{i}. Nama: {mhs['Nama']}")
+            print(f" NIM: {mhs['NIM']}")
+            print(f" Gender: {mhs['Gender']}")
+            print(f" Golongan Darah: {mhs['Golongan Darah']}")       
+            print(f" Berat Badan: {mhs['Berat Badan']} kg")
+            print(f" Tinggi Badan: {mhs['Tinggi Badan']} cm")
             print(f" Status BB: {status_bb}")
-            print(f" Nomor HP: {mhs['no_hp']}\n")
+            print(f" Nomor HP: {mhs['Nomor HP']}\n")
 
         print("-" * 45)
         print(f"Jumlah mahasiswa dengan golongan darah {golongan_dicari} dan BMI Ideal: {len(calon)}")
